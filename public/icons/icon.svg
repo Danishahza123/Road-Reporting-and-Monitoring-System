@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <title>Road Report</title>
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0a1230"/>
+      <stop offset="0.55" stop-color="#1b3487"/>
+      <stop offset="1" stop-color="#3d6df5"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="256" cy="300" r="230" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffb347" stop-opacity="0.75"/>
+      <stop offset="0.45" stop-color="#ff7a59" stop-opacity="0.28"/>
+      <stop offset="1" stop-color="#ff7a59" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="road" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2b3556"/>
+      <stop offset="1" stop-color="#0d1224"/>
+    </linearGradient>
+    <linearGradient id="pin" x1="0" y1="0" x2="0.35" y2="1">
+      <stop offset="0" stop-color="#ffc35a"/>
+      <stop offset="0.55" stop-color="#ff7a59"/>
+      <stop offset="1" stop-color="#ff4473"/>
+    </linearGradient>
+    <linearGradient id="pinShine" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.55"/>
+      <stop offset="0.6" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#05081a" flood-opacity="0.55"/>
+    </filter>
+    <clipPath id="tile">
+      <rect width="512" height="512" rx="112"/>
+    </clipPath>
+  </defs>
+
+  <g clip-path="url(#tile)">
+    <!-- sky + sunrise glow -->
+    <rect width="512" height="512" fill="url(#sky)"/>
+    <circle cx="256" cy="300" r="230" fill="url(#glow)"/>
+
+    <!-- stars -->
+    <g fill="#ffffff">
+      <circle cx="92" cy="96" r="3.5" opacity="0.8"/>
+      <circle cx="140" cy="58" r="2.2" opacity="0.6"/>
+      <circle cx="404" cy="70" r="2.6" opacity="0.7"/>
+      <circle cx="446" cy="132" r="2" opacity="0.5"/>
+      <circle cx="66" cy="178" r="2" opacity="0.45"/>
+      <path d="M402 168 l5 15 15 5 -15 5 -5 15 -5 -15 -15 -5 15 -5z" opacity="0.9"/>
+    </g>
+
+    <!-- road in perspective -->
+    <path d="M236 300 H276 L470 512 H42 Z" fill="url(#road)"/>
+    <path d="M236 300 L42 512 M276 300 L470 512" stroke="#e9eefc" stroke-opacity="0.85" stroke-width="7" stroke-linecap="round"/>
+    <g fill="#ffc53d">
+      <path d="M254 312 h4 l1 14 h-6z"/>
+      <path d="M252.5 342 h7 l1.5 22 h-10z"/>
+      <path d="M250 384 h12 l2 36 h-16z"/>
+      <path d="M246 446 h20 l3 66 h-26z"/>
+    </g>
+
+    <!-- shadow where the pin meets the road -->
+    <ellipse cx="256" cy="334" rx="40" ry="9" fill="#05081a" opacity="0.45"/>
+
+    <!-- location pin with check mark: reported, then fixed -->
+    <g filter="url(#shadow)">
+      <path d="M256 332 C228 292 168 244 168 172 A88 88 0 1 1 344 172 C344 244 284 292 256 332 Z" fill="url(#pin)"/>
+      <path d="M256 332 C228 292 168 244 168 172 A88 88 0 1 1 344 172 C344 244 284 292 256 332 Z" fill="url(#pinShine)"/>
+      <circle cx="256" cy="170" r="50" fill="#ffffff"/>
+      <path d="M229 172 L249 192 L285 152" fill="none" stroke="#2f5bea" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,16 @@
+[phases.setup]
+nixPkgs = ['php82', 'php82Packages.composer', 'nodejs_20']
+
+[phases.install]
+cmds = [
+	"php -r \"if (file_exists('.env.railway')) { copy('.env.railway', '.env'); } else { file_exists('.env') || copy('.env.example', '.env'); }\"",
+	'composer install --no-interaction --prefer-dist --no-dev',
+	'npm ci',
+	'npm run build'
+]
+
+[phases.build]
+cmds = []
+
+[start]
+cmd = 'php artisan serve --host=0.0.0.0 --port=$PORT'

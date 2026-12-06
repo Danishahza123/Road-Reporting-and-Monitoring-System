@@ -1,0 +1,40 @@
+{
+  "id": "dashboard",
+  "name": "Road Report",
+  "short_name": "Road Report",
+  "description": "Report potholes and road hazards with a photo and GPS location, then follow the repair until it is fixed.",
+  "start_url": "dashboard?source=pwa",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "any",
+  "background_color": "#0a1230",
+  "theme_color": "#11182a",
+  "lang": "en",
+  "dir": "ltr",
+  "categories": ["navigation", "utilities"],
+  "prefer_related_applications": false,
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "icons/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ],
+  "shortcuts": [
+    {
+      "name": "Report a road issue",
+      "short_name": "Report",
+      "description": "Photograph and report a new road defect",
+      "url": "dashboard?section=report&source=pwa-shortcut",
+      "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "My reports",
+      "short_name": "My reports",
+      "description": "Track the status of your reports",
+      "url": "dashboard?section=myreports&source=pwa-shortcut",
+      "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    }
+  ]
+}

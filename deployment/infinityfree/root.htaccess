@@ -1,0 +1,5 @@
+# Place this file at htdocs/.htaccess, not public/.htaccess.
+# Public photos only; do not expose other storage files.
+RewriteEngine On
+RewriteRule ^storage/(report-(proofs|resolutions)/[a-zA-Z0-9_-]+\.(jpg|jpeg|png|webp))$ /storage/app/public/$1 [END,NC]
+RewriteRule (.*) /public/$1 [L]
